@@ -1,0 +1,40 @@
+[project]
+name = "ableton-mcp-loopback"
+version = "0.1.0"
+description = "Loopback-bound Ableton Live integration through the Model Context Protocol (a security-fix fork of ahujasid/ableton-mcp that binds 127.0.0.1, never 0.0.0.0)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "applicate2628" },
+]
+keywords = ["ableton", "mcp", "model-context-protocol", "live", "midi", "loopback"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Multimedia :: Sound/Audio",
+]
+dependencies = [
+    "mcp[cli]>=1.3.0",
+]
+
+[project.scripts]
+ableton-mcp-loopback = "ableton_mcp_loopback.server:main"
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["ableton_mcp_loopback"]
+
+[project.urls]
+"Homepage" = "https://github.com/applicate2628/ableton-mcp-loopback"
+"Bug Tracker" = "https://github.com/applicate2628/ableton-mcp-loopback/issues"
+"Upstream (forked from)" = "https://github.com/ahujasid/ableton-mcp"
